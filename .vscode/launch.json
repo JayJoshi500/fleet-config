@@ -1,0 +1,50 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug agent (local)",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/agent",
+      "cwd": "${workspaceFolder}",
+      "stopOnEntry": true,
+      "env": {
+        "DEVICE_ID": "1",
+        "STATE_DIR": ".state/agent-1",
+        "POLL_INTERVAL": "5s"
+      }
+    },
+    {
+      "name": "Debug UI (local)",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/ui",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "API_UPSTREAM": "http://localhost:8080",
+        "PORT": "3000"
+      }
+    },
+    {
+      "name": "Debug API (local)",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/cmd/api",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "SEED_DEMO": "true",
+        "DB_PATH": "./.state/fleet.db"
+      }
+    },
+    {
+      "name": "Debug current file",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${file}"
+    }
+  ]
+}
