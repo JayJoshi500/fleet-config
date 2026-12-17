@@ -42,6 +42,13 @@ make run-ui       # :3000, proxies /api to :8080   → open http://localhost:300
 make run-agent    # simulates device 1, state in ./.state/agent-1/applied.json
 ```
 
+On Windows Command Prompt, run one script per terminal:
+```bat
+scripts\run-api.bat
+scripts\run-ui.bat
+scripts\run-agent.bat
+```
+
 ## Deploy on a fresh k3s machine
 
 ```bash

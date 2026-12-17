@@ -1,0 +1,13 @@
+.git/
+.gitignore
+.vscode/
+.state/
+vendor/
+bin/
+tmp/
+deploy/
+scripts/
+*.md
+*.db
+*.db-shm
+*.db-wal

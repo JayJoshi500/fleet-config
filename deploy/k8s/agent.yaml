@@ -14,8 +14,8 @@ metadata:
 data:
   API_URL: http://api.fleet.svc.cluster.local
   STATE_DIR: /state
-  POLL_INTERVAL: 30s       # fallback polling cadence
-  LONG_POLL_WAIT: 25s      # 0s disables long polling (pure polling)
+  POLL_INTERVAL: 30s # fallback polling cadence
+  LONG_POLL_WAIT: 25s # 0s disables long polling (pure polling)
   BACKOFF_MIN: 1s
   BACKOFF_MAX: 60s
 ---
@@ -25,24 +25,24 @@ metadata:
   name: agent
 spec:
   clusterIP: None
-  selector: {app: agent}
+  selector: { app: agent }
   ports:
-    - {name: health, port: 9100}
+    - { name: health, port: 9100 }
 ---
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: agent
-  labels: {app: agent}
+  labels: { app: agent }
 spec:
   serviceName: agent
   replicas: 3
-  podManagementPolicy: Parallel   # don't make agent-1 wait for agent-0 to be Ready
+  podManagementPolicy: Parallel # don't make agent-1 wait for agent-0 to be Ready
   selector:
-    matchLabels: {app: agent}
+    matchLabels: { app: agent }
   template:
     metadata:
-      labels: {app: agent}
+      labels: { app: agent }
     spec:
       serviceAccountName: agent
       automountServiceAccountToken: false
@@ -52,35 +52,35 @@ spec:
         runAsUser: 65532
         runAsGroup: 65532
         fsGroup: 65532
-        seccompProfile: {type: RuntimeDefault}
+        seccompProfile: { type: RuntimeDefault }
       containers:
         - name: agent
           image: fleet-agent:local
           imagePullPolicy: IfNotPresent
           ports:
-            - {name: health, containerPort: 9100}
+            - { name: health, containerPort: 9100 }
           envFrom:
-            - configMapRef: {name: agent-config}
+            - configMapRef: { name: agent-config }
           env:
             - name: AGENT_TOKEN
               valueFrom:
-                secretKeyRef: {name: fleet-secrets, key: agent-token}
+                secretKeyRef: { name: fleet-secrets, key: agent-token }
           volumeMounts:
-            - {name: state, mountPath: /state}
+            - { name: state, mountPath: /state }
           livenessProbe:
-            httpGet: {path: /healthz, port: health}
+            httpGet: { path: /healthz, port: health }
             periodSeconds: 15
             failureThreshold: 3
           readinessProbe:
-            httpGet: {path: /readyz, port: health}
+            httpGet: { path: /readyz, port: health }
             periodSeconds: 10
           resources:
-            requests: {cpu: 10m, memory: 16Mi}
-            limits: {cpu: 100m, memory: 64Mi}
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
-            capabilities: {drop: [ALL]}
+            capabilities: { drop: [ALL] }
   volumeClaimTemplates:
     - metadata:
         name: state
